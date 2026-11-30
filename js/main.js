@@ -1,12 +1,12 @@
 const PRODUCTS = [
-  { id: "cama-roble", name: "Cama Roble Pasco", room: "Dormitorio", price: 1890, img: "assets/cama.jpg", desc: "Cama de madera maciza, 2 plazas." },
-  { id: "velador", name: "Velador Nórdico", room: "Dormitorio", price: 320, img: "assets/dormitorio.jpg", desc: "Velador con cajón y acabado natural." },
-  { id: "sofa-lino", name: "Sofá Lino 3 cuerpos", room: "Sala", price: 2490, img: "assets/sala.jpg", desc: "Sofá tapizado a medida." },
-  { id: "mesa-centro", name: "Mesa de centro", room: "Sala", price: 680, img: "assets/estante.jpg", desc: "Mesa baja en parihuela y roble." },
-  { id: "comedor-6", name: "Comedor 6 sillas", room: "Comedor", price: 2780, img: "assets/comedor.jpg", desc: "Mesa rectangular y sillas tapizadas." },
-  { id: "escritorio", name: "Escritorio Ejecutivo", room: "Oficina", price: 980, img: "assets/escritorio.jpg", desc: "Escritorio con cajonera y cableado." },
-  { id: "estante", name: "Estante modular", room: "Oficina", price: 740, img: "assets/oficina.jpg", desc: "Librero a medida para oficina." },
-  { id: "isla", name: "Isla de cocina", room: "Cocina", price: 3200, img: "assets/cocina.jpg", desc: "Isla con cubierta y almacenaje." }
+  { id: "cama-roble", name: "Cama Roble Pasco", room: "Dormitorio", price: 1890, img: "assets/cama_roble.webp", desc: "Cama de madera maciza, 2 plazas." },
+  { id: "velador", name: "Velador Nórdico", room: "Dormitorio", price: 320, img: "assets/velador_nordico.webp", desc: "Velador con cajón y acabado natural." },
+  { id: "sofa-lino", name: "Sofá Lino 3 cuerpos", room: "Sala", price: 2490, img: "assets/sofa_lino_3_cuerpos.webp", desc: "Sofá tapizado a medida." },
+  { id: "mesa-centro", name: "Mesa de centro", room: "Sala", price: 680, img: "assets/mesa_de_centro.webp", desc: "Mesa baja en parihuela y roble." },
+  { id: "comedor-6", name: "Comedor 6 sillas", room: "Comedor", price: 2780, img: "assets/comedor_6_sillas.webp", desc: "Mesa rectangular y sillas tapizadas." },
+  { id: "escritorio", name: "Escritorio Ejecutivo", room: "Oficina", price: 980, img: "assets/escritorio_ejecutivo.webp", desc: "Escritorio con cajonera y cableado." },
+  { id: "estante", name: "Estante modular", room: "Oficina", price: 740, img: "assets/estante_modular.webp", desc: "Librero a medida para oficina." },
+  { id: "isla", name: "Isla de cocina", room: "Cocina", price: 3200, img: "assets/isla_de_cocina.webp", desc: "Isla con cubierta y almacenaje." }
 ];
 
 const money = (n) =>
