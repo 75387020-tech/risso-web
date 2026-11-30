@@ -63,6 +63,8 @@ const toggleFav = (id) => {
   else favs.push(id);
   write("risso-favs", favs);
   updateBadges();
+  renderCatalog();
+  renderFavorites();
   toast(i >= 0 ? "Quitado de favoritos" : "Guardado en favoritos");
 };
 
@@ -93,6 +95,7 @@ const renderCart = () => {
 const renderCatalog = () => {
   const grid = document.getElementById("catalog-grid");
   if (!grid) return;
+  const favs = read("risso-favs", []);
   const params = new URLSearchParams(location.search);
   const room = params.get("ambiente") || "Todos";
   const q = (params.get("q") || "").toLowerCase();
@@ -109,6 +112,41 @@ const renderCatalog = () => {
 
   grid.innerHTML = items
     .map(
+      (p) => {
+        const isFav = favs.includes(p.id);
+        return `
+      <article class="product">
+        <img src="${p.img}" alt="${p.name}">
+        <div class="product-body">
+          <h3>${p.name}</h3>
+          <p class="meta">${p.room} · ${p.desc}</p>
+          <div class="product-row">
+            <span class="price">${money(p.price)}</span>
+            <div>
+              <button class="ghost ${isFav ? "is-on" : ""}" data-fav="${p.id}" aria-label="Favorito">${isFav ? "♥" : "♡"}</button>
+              <button class="ghost" data-cart="${p.id}">Agregar</button>
+            </div>
+          </div>
+        </div>
+      </article>`;
+      }
+    )
+    .join("") || '<p class="empty">No encontramos muebles con esa búsqueda.</p>';
+};
+
+const renderFavorites = () => {
+  const grid = document.getElementById("favorites-grid");
+  if (!grid) return;
+  const favs = read("risso-favs", []);
+  const items = PRODUCTS.filter((p) => favs.includes(p.id));
+
+  if (!items.length) {
+    grid.innerHTML = '<p class="empty">Aún no tienes diseños marcados con corazón en el catálogo.</p>';
+    return;
+  }
+
+  grid.innerHTML = items
+    .map(
       (p) => `
       <article class="product">
         <img src="${p.img}" alt="${p.name}">
@@ -118,14 +156,14 @@ const renderCatalog = () => {
           <div class="product-row">
             <span class="price">${money(p.price)}</span>
             <div>
-              <button class="ghost" data-fav="${p.id}">♡</button>
+              <button class="ghost is-on" data-fav="${p.id}" aria-label="Quitar de favoritos">♥</button>
               <button class="ghost" data-cart="${p.id}">Agregar</button>
             </div>
           </div>
         </div>
       </article>`
     )
-    .join("") || '<p class="empty">No encontramos muebles con esa búsqueda.</p>';
+    .join("");
 };
 
 document.addEventListener("click", (e) => {
@@ -176,7 +214,6 @@ document.getElementById("quote-form")?.addEventListener("submit", async (e) => {
   const formData = new FormData(e.target);
   const data = Object.fromEntries(formData);
 
-  // Registrar en Supabase
   if (typeof supabaseClient !== 'undefined' && supabaseClient) {
     const { error } = await supabaseClient
       .from('proyectos_medida')
@@ -195,7 +232,6 @@ document.getElementById("quote-form")?.addEventListener("submit", async (e) => {
     }
   }
 
-  // Abrir WhatsApp con el mensaje estructurado
   const text = encodeURIComponent(
     `Hola Risso, quiero cotizar un proyecto a medida.\nNombre: ${data.nombre}\nAmbiente: ${data.ambiente}\nDetalle: ${data.detalle}`
   );
@@ -206,3 +242,4 @@ document.getElementById("quote-form")?.addEventListener("submit", async (e) => {
 
 updateBadges();
 renderCatalog();
+renderFavorites();
